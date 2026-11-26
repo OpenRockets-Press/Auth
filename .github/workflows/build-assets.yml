@@ -53,3 +53,6 @@ jobs:
           git checkout -B production-build
           git add -f public/build/
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: compile frontend assets for production" && git push -f origin production-build)
+
+      - name: Deploy production Accounts application
+        run: node deploy.cjs

@@ -77,7 +77,7 @@ export default function TwoFactorChallenge() {
                                 </>
                             ) : (
                                 <div className="flex flex-col items-center justify-center space-y-3 text-center">
-                                    <div className="flex w-full items-center justify-center">
+                                    <div className="flex w-full max-w-full items-center justify-center overflow-x-auto pb-1">
                                         <InputOTP
                                             name="code"
                                             maxLength={OTP_MAX_LENGTH}

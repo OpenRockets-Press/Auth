@@ -2,7 +2,6 @@ import { Link } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
 import Heading from '@/components/heading';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
@@ -38,16 +37,16 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     return (
-        <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto', paddingTop: '16px' }}>
+        <div className="or-settings-layout" style={{ width: '100%', maxWidth: '800px', margin: '0 auto', paddingTop: '16px' }}>
             <h1 style={{ fontSize: '28px', fontWeight: '500', marginBottom: '8px', color: '#ffffff' }}>Account Settings</h1>
             <p style={{ fontSize: '15px', color: '#ffffff', opacity: 0.8, marginBottom: '32px' }}>
                 Manage your profile, security, and appearance preferences
             </p>
 
-            <div className="flex flex-col lg:flex-row lg:space-x-12">
-                <aside className="w-full max-w-xl lg:w-48">
+            <div className="flex flex-col gap-5 lg:flex-row lg:gap-12">
+                <aside className="w-full overflow-x-auto lg:w-48 lg:flex-none">
                     <nav
-                        className="flex flex-col space-y-1 space-x-0"
+                        className="flex min-w-max gap-2 pb-1 lg:min-w-0 lg:flex-col lg:gap-1 lg:pb-0"
                         aria-label="Settings"
                     >
                         {sidebarNavItems.map((item, index) => (
@@ -56,7 +55,7 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                                 size="sm"
                                 variant="ghost"
                                 asChild
-                                className={cn('w-full justify-start', {
+                                className={cn('w-auto shrink-0 justify-start lg:w-full', {
                                     'bg-muted': isCurrentOrParentUrl(item.href),
                                 })}
                             >
@@ -71,10 +70,8 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
                     </nav>
                 </aside>
 
-                <Separator className="my-6 lg:hidden" />
-
                 <div className="flex-1 md:max-w-2xl">
-                    <section className="max-w-xl space-y-12">
+                    <section className="max-w-xl space-y-8 sm:space-y-12">
                         {children}
                     </section>
                 </div>
