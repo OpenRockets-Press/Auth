@@ -168,7 +168,7 @@ export const FaceAgeDetector: React.FC<FaceAgeDetectorProps> = ({
       <h3 className="ms-title" style={{ fontSize: '20px', marginBottom: '8px' }}>{title}</h3>
       <p className="ms-description" style={{ marginBottom: '16px' }}>{subtitle}</p>
 
-      <div style={{ position: 'relative', width: '100%', maxWidth: '400px', margin: '0 auto', background: '#000', borderRadius: '0.5rem', overflow: 'hidden', border: '1px solid var(--ms-border)' }}>
+      <div className="ms-face-stage" style={{ position: 'relative', width: '100%', maxWidth: '400px', margin: '0 auto', background: '#000', borderRadius: '0.5rem', overflow: 'hidden', border: '1px solid var(--ms-border)' }}>
         <video 
           ref={videoRef} 
           autoPlay 
@@ -178,7 +178,7 @@ export const FaceAgeDetector: React.FC<FaceAgeDetectorProps> = ({
         />
         
         {/* Instruction Overlay on Video */}
-        <div style={{
+        <div className="ms-face-instruction" style={{
           position: 'absolute', top: '16px', left: '50%', transform: 'translateX(-50%)',
           background: 'rgba(0,0,0,0.6)', color: '#fff', borderRadius: '24px',
           fontWeight: 'bold', zIndex: 4, boxShadow: '0 4px 12px rgba(0,0,0,0.3)',

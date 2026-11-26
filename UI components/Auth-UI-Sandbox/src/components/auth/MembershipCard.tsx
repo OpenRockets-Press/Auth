@@ -45,7 +45,7 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({ name, password }
   };
 
   return (
-    <div style={{ padding: '24px', textAlign: 'left', fontFamily: 'Inter, sans-serif' }}>
+    <div className="ms-membership-shell" style={{ padding: '24px', textAlign: 'left', fontFamily: 'Inter, sans-serif' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--theme-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
           <polyline points="20 12 20 22 4 22 4 12"></polyline>
@@ -61,9 +61,10 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({ name, password }
         Keep this card downloaded to your phone or computer in the future to access special benefits such as merchandise offers, book offers, and etc.
       </p>
 
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '32px' }}>
+      <div className="ms-membership-stage" style={{ display: 'flex', justifyContent: 'center', marginBottom: '32px' }}>
         <div 
           ref={cardRef}
+          className="ms-membership-visual"
           style={{
             width: '400px',
             height: '250px',
@@ -117,7 +118,7 @@ export const MembershipCard: React.FC<MembershipCardProps> = ({ name, password }
         </div>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
+      <div className="ms-membership-actions" style={{ display: 'flex', justifyContent: 'center', gap: '16px' }}>
         <button className="ms-button ms-button-secondary" onClick={handleDownload} style={{ display: 'flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>

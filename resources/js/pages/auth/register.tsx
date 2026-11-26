@@ -75,9 +75,8 @@ export default function Register({ passwordRules }: Props) {
                                     <DialogDescription>
                                         <div className="break-words">{password || '—'}</div>
                                     </DialogDescription>
-                                    <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                                    <div className="mt-4 flex gap-2 justify-end">
                                         <Button
-                                            className="w-full sm:w-auto"
                                             onClick={() => {
                                                 try {
                                                     navigator.clipboard.writeText(password)
@@ -90,7 +89,7 @@ export default function Register({ passwordRules }: Props) {
                                             Copy
                                         </Button>
                                         <DialogClose asChild>
-                                            <Button variant="ghost" className="w-full sm:w-auto" onClick={() => setPopupOpen(false)}>
+                                            <Button variant="ghost" onClick={() => setPopupOpen(false)}>
                                                 Close
                                             </Button>
                                         </DialogClose>

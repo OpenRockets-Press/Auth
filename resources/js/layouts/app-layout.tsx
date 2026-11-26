@@ -19,10 +19,10 @@ export default function AppLayout({
   const user = auth?.user;
 
   return (
-    <div className="or-account-shell" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100%', maxWidth: '100vw', overflowX: 'hidden', backgroundColor: '#000000', color: '#ffffff' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', width: '100vw', backgroundColor: '#000000', color: '#ffffff' }}>
       
       {/* Top Navbar */}
-      <header className="or-account-header" style={{ 
+      <header style={{ 
         height: '64px', 
         backgroundColor: '#000000', 
         display: 'flex', 
@@ -34,7 +34,7 @@ export default function AppLayout({
         top: 0,
         zIndex: 10
       }}>
-        <div className="or-account-brand" style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           {!isHome && (
             <button 
               onClick={() => window.history.back()}
@@ -59,7 +59,7 @@ export default function AppLayout({
           </Link>
         </div>
         
-        <div className="or-account-actions" style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#ffffff' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', color: '#ffffff' }}>
           {/* Global Portal Switcher */}
           <div style={{ position: 'relative' }}>
             <button 
@@ -82,7 +82,7 @@ export default function AppLayout({
                   style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 99 }} 
                   onClick={() => setShowPortalMenu(false)} 
                 />
-                <div className="or-account-portal-menu" style={{ 
+                <div style={{ 
                   position: 'absolute', top: '100%', right: 0, marginTop: '8px',
                   backgroundColor: '#111111', border: '1px solid #333', borderRadius: '16px',
                   width: '280px', padding: '8px', zIndex: 100, boxShadow: '0 10px 40px rgba(0,0,0,0.8)'
@@ -160,8 +160,8 @@ export default function AppLayout({
       </header>
 
       {/* Main Content Area */}
-      <main className="or-account-main" style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
-        <div className="or-account-content" style={{ 
+      <main style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ 
           maxWidth: fullWidth ? '100%' : '600px', 
           margin: '0 auto', 
           padding: fullWidth ? '0' : '24px 16px 48px 16px',

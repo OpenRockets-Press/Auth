@@ -158,11 +158,11 @@ export const LoginScreen: React.FC = () => {
             />
           </div>
 
-          <div className="ms-button-group" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="ms-button-group ms-login-actions-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ fontSize: '15px' }}>
               No account?
             </div>
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div className="ms-login-actions" style={{ display: 'flex', gap: '8px' }}>
               <button 
                 type="button" 
                 className="ms-button ms-button-secondary"

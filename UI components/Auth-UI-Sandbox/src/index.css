@@ -484,3 +484,318 @@ body {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+
+/* Responsive production Accounts UI.
+   Desktop keeps the existing visual system. Phones/tablets use the same
+   components with tighter gutters, bounded scrolling, and safe wrapping. */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ms-card,
+.ms-card-content,
+.ms-card-scrollable,
+.ms-split-form,
+.ms-split-preview {
+  min-width: 0;
+}
+
+.ms-login-actions,
+.ms-wizard-heading,
+.ms-membership-actions {
+  min-width: 0;
+}
+
+.ms-face-stage,
+.ms-membership-stage {
+  width: 100%;
+  max-width: 100%;
+}
+
+.ms-membership-visual {
+  width: min(400px, 100%) !important;
+  max-width: 400px !important;
+  height: auto !important;
+  aspect-ratio: 8 / 5;
+}
+
+.react-datepicker-wrapper,
+.react-datepicker__input-container,
+.react-datepicker__input-container input {
+  width: 100%;
+  max-width: 100%;
+}
+
+.ms-card canvas,
+.ms-card video,
+.ms-card img {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  body {
+    align-items: flex-start;
+    min-height: 100dvh;
+  }
+
+  #root {
+    min-height: 100dvh;
+    align-items: flex-start;
+    padding:
+      max(12px, env(safe-area-inset-top))
+      12px
+      max(12px, env(safe-area-inset-bottom));
+  }
+
+  .ms-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100dvh - 24px);
+    padding: 22px 18px 18px;
+    overflow: hidden;
+  }
+
+  .ms-card.expanded,
+  .ms-register-card.expanded {
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  .ms-card.is-loading-initial {
+    max-height: 96px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .ms-card-content {
+    min-height: 0;
+    overflow: hidden !important;
+  }
+
+  .ms-card-scrollable {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 4px;
+    margin-right: -4px;
+  }
+
+  .ms-logo-container {
+    margin-bottom: 10px !important;
+  }
+
+  .ms-logo-img {
+    height: 34px;
+    max-width: 160px;
+  }
+
+  .ms-title {
+    font-size: 21px;
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+
+  .ms-description {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .ms-user-badge {
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  .ms-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .ms-scope-list {
+    max-height: min(30dvh, 190px);
+    margin-bottom: 14px;
+    padding-right: 4px;
+  }
+
+  .ms-scope-item {
+    gap: 9px;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .ms-button {
+    min-width: 88px;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .ms-button-group {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ms-login-actions-row {
+    align-items: flex-end !important;
+    gap: 10px;
+  }
+
+  .ms-login-actions {
+    display: grid !important;
+    grid-template-columns: auto auto;
+    gap: 8px !important;
+    flex: 0 0 auto;
+  }
+
+  .ms-wizard-heading {
+    align-items: flex-start !important;
+    margin-bottom: 14px !important;
+    gap: 12px !important;
+  }
+
+  .ms-wizard-step {
+    flex: 0 0 auto;
+    padding-bottom: 0 !important;
+    white-space: nowrap;
+  }
+
+  .ms-split-container {
+    gap: 14px;
+  }
+
+  .ms-split-preview {
+    padding: 12px;
+  }
+
+  .profile-preview-avatar {
+    width: 82px !important;
+    height: 82px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .ms-face-stage {
+    border-radius: 6px !important;
+  }
+
+  .ms-face-instruction {
+    top: 10px !important;
+    width: max-content;
+    max-width: calc(100% - 20px);
+    white-space: normal !important;
+    text-align: center;
+    font-size: 14px !important;
+    line-height: 1.25;
+    padding: 7px 10px !important;
+  }
+
+  .ms-location-badge {
+    right: 12px;
+    bottom: 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .ms-location-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .ms-membership-shell {
+    padding: 0 !important;
+  }
+
+  .ms-membership-stage {
+    margin-bottom: 18px !important;
+  }
+
+  .ms-membership-visual > div:last-child {
+    padding: clamp(12px, 5vw, 24px) !important;
+  }
+
+  .ms-membership-actions {
+    gap: 8px !important;
+    flex-wrap: wrap;
+  }
+
+  .ms-membership-actions .ms-button {
+    flex: 1 1 130px;
+  }
+}
+
+@media (max-width: 420px) {
+  #root {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .ms-card {
+    padding: 18px 14px 14px;
+    max-height: calc(100dvh - 16px);
+  }
+
+  .ms-login-actions-row {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    align-items: stretch !important;
+  }
+
+  .ms-login-actions {
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .ms-login-actions .ms-button {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .ms-wizard-heading {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ms-wizard-heading .ms-title {
+    min-width: 0;
+  }
+
+  .ms-membership-actions {
+    flex-direction: column;
+  }
+
+  .ms-membership-actions .ms-button {
+    width: 100%;
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 340px) {
+  .ms-location-badge {
+    display: none;
+  }
+
+  .ms-login-actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -156,7 +156,7 @@ export const OAuthConsentScreen: React.FC = () => {
           By clicking Next, you allow this application and OpenRockets to use your information in accordance with their respective terms of service and privacy policies. You can change these permissions at any time.
         </p>
 
-        <div className="ms-button-group">
+        <div className="ms-button-group ms-consent-actions">
           <button 
             className="ms-button ms-button-secondary"
             onClick={() => console.log("Redirecting back...")}

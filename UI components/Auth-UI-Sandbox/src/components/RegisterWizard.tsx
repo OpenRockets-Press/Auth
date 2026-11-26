@@ -277,7 +277,7 @@ export const RegisterWizard: React.FC = () => {
   return (
     <>
       <AmbientBackground />
-      <div className={`ms-card ${(initialLoad || aiLoading) ? 'is-loading-initial' : ''} ${step === 'MINOR_PROFILE_SETUP' ? 'expanded' : ''}`} style={{ position: 'relative', maxWidth: step === 'MINOR_PROFILE_SETUP' ? '800px' : '440px', transition: 'max-width 0.5s ease' }}>
+      <div className={`ms-card ms-register-card ${(initialLoad || aiLoading) ? 'is-loading-initial' : ''} ${step === 'MINOR_PROFILE_SETUP' ? 'expanded' : ''}`} style={{ position: 'relative', maxWidth: step === 'MINOR_PROFILE_SETUP' ? '800px' : '440px', transition: 'max-width 0.5s ease' }}>
         
         {(status === 'loading' || initialLoad || aiLoading) && (
           <div className="ms-loader-overlay">
@@ -305,7 +305,7 @@ export const RegisterWizard: React.FC = () => {
         
         <div className="ms-card-content" style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
           {step !== 'SUCCESS_CARD' && (
-            <div style={{ 
+            <div className="ms-wizard-heading" style={{ 
               display: 'flex', 
               flexDirection: aiLoading ? 'column' : 'row', 
               justifyContent: aiLoading ? 'flex-start' : 'space-between', 
@@ -315,7 +315,7 @@ export const RegisterWizard: React.FC = () => {
               transition: 'all 0.3s ease'
             }}>
               <h1 className="ms-title" style={{ margin: 0 }}>Create account</h1>
-              <span style={{ fontSize: '13px', color: 'var(--ms-text-secondary)', paddingBottom: '4px' }}>
+              <span className="ms-wizard-step" style={{ fontSize: '13px', color: 'var(--ms-text-secondary)', paddingBottom: '4px' }}>
                 Step <strong style={{ fontSize: '24px', color: '#000', fontWeight: 'bold' }}>{
                   step === 'PARENT_STATEMENT' ? 1 : step === 'PARENT_VERIFICATION' ? 2 : step === 'PARENT_DETAILS' ? 3 : step === 'CONSENT' ? 4 : step === 'MINOR_VERIFICATION' ? 5 : step === 'MINOR_PROFILE_SETUP' ? 6 : 1
                 }</strong> of 6

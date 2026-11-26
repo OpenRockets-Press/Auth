@@ -9,29 +9,29 @@ export default function AuthSimpleLayout({
     description,
 }: AuthLayoutProps) {
     return (
-        <div className="or-auth-shell flex min-h-svh flex-col items-center justify-start bg-background px-3 py-3 sm:justify-center sm:px-6 sm:py-6 md:p-10">
+        <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-background p-6 md:p-10">
             <div className="w-full max-w-sm">
-                <div className="or-auth-panel flex flex-col gap-5 rounded-md border-2 border-primary border-opacity-20 p-3 transition-opacity duration-100 ease-in-out hover:border-opacity-100 sm:gap-8 sm:p-4">
-                    <div className="or-auth-heading grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:flex sm:flex-col sm:gap-4">
+                <div className="transition-opacity duration-100 flex flex-col gap-8 border-2 rounded-md border-primary border-opacity-20 p-4 hover:border-opacity-100 ease-in-out">
+                    <div className="flex flex-col items-center gap-4">
                         <Link
                             href={home()}
-                            className="flex items-center justify-center font-medium sm:flex-col sm:gap-2"
+                            className="flex flex-col items-center gap-2 font-medium"
                         >
-                            <div className="flex h-8 w-8 items-center justify-center rounded-md sm:mb-1 sm:h-9 sm:w-9">
-                                <AppLogoIcon className="size-8 fill-current text-[var(--foreground)] dark:text-white sm:size-9" />
+                            <div className="mb-1 flex h-9 w-9 items-center justify-center rounded-md">
+                                <AppLogoIcon className="size-9 fill-current text-[var(--foreground)] dark:text-white" />
                             </div>
                             <span className="sr-only">{title}</span>
                         </Link>
 
-                        <div className="min-w-0 space-y-1 text-left sm:space-y-2 sm:text-center">
-                            <h1 className="text-lg font-medium leading-tight sm:text-xl">{title}</h1>
-                            <p className="text-xs leading-relaxed text-muted-foreground sm:text-center sm:text-sm">
+                        <div className="space-y-2 text-center">
+                            <h1 className="text-xl font-medium">{title}</h1>
+                            <p className="text-center text-sm text-muted-foreground">
                                 {description}
                             </p>
                         </div>
                     </div>
-                    <div className="or-auth-body min-w-0 p-0 sm:p-3">
-                        {children}
+                    <div className='p-3'>
+                        {children}                        
                     </div>
 
                 </div>
